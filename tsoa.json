@@ -27,8 +27,8 @@
     },
     "routes": {
         "basePath": "/v1",
-        "entryFile": "./tests/fixtures/server.ts",
-        "routesDir": "./tests/fixtures",
+        "entryFile": "./tests/fixtures/express/server.ts",
+        "routesDir": "./tests/fixtures/express",
         "middleware": "express"
     }
 }
