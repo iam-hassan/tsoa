@@ -9,6 +9,8 @@ import { DeleteTestController } from './../controllers/deleteController';
 import { MethodController } from './../controllers/methodController';
 import { ParameterController } from './../controllers/parameterController';
 import { SecurityTestController } from './../controllers/securityController';
+import { set } from 'lodash';
+import { expressAuthentication } from './authentication';
 
 const models: any = {
   "TestModel": {
@@ -154,10 +156,6 @@ const models: any = {
   },
 };
 
-import { set } from 'lodash';
-import { expressAuthentication } from './authentication';
-
-/* tslint:disable:forin */
 export function RegisterRoutes(app: any) {
   app.put('/v1/PutTest',
     function(request: any, response: any, next: any) {

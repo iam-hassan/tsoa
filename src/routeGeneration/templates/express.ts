@@ -1,4 +1,17 @@
-export const expressTemplate = `
+/* tslint:disable */
+{{#if canImportByAlias}}
+  import { ValidateParam } from 'tsoa';
+  import { Controller } from 'tsoa';
+{{else}}
+  import { ValidateParam } from '../../../src/routeGeneration/templateHelpers';
+  import { Controller } from '../../../src/interfaces/controller';
+{{/if}}
+{{#if iocModule}}
+import { iocContainer } from '{{iocModule}}';
+{{/if}}
+{{#each controllers}}
+import { {{name}} } from '{{modulePath}}';
+{{/each}}
 {{#if useSecurity}}
 import { set } from 'lodash';
 {{/if}}
@@ -6,7 +19,27 @@ import { set } from 'lodash';
 import { expressAuthentication } from '{{authenticationModule}}';
 {{/if}}
 
-/* tslint:disable:forin */
+const models: any = {
+  {{#each models}}
+  "{{name}}": {
+      {{#if properties}}
+      properties: {
+          {{#each properties}}
+              "{{@key}}": {{{json this}}},
+          {{/each}}
+      },
+      {{/if}}
+      {{#if additionalProperties}}
+      additionalProperties: [
+          {{#each additionalProperties}}
+          {typeName: '{{typeName}}'},
+          {{/each}}
+      ],
+      {{/if}}
+  },
+  {{/each}}
+};
+
 export function RegisterRoutes(app: any) {
     {{#each controllers}}
     {{#each actions}}
@@ -96,4 +129,4 @@ export function RegisterRoutes(app: any) {
             }
         });
     }
-}`;
+}
