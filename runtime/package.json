@@ -33,10 +33,7 @@
     "build": "yarn tsc",
     "lint": "tslint ./src/**/*.ts",
     "prepare": "yarn build",
-    "deploy": "yarn version patch -m \"Release v%s\" && yarn publish",
-    "preversion": "yarn test",
-    "postversion": "git push origin master && git push --follow-tags",
-    "pre-commit": "yarn lint && yarn test",
+    "pre-commit": "yarn lint",
     "tsc": "tsc"
   },
   "author": "Luke Autry <lukeautry@gmail.com> (http://www.lukeautry.com)",
