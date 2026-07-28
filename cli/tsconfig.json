@@ -23,7 +23,7 @@
     "strictBindCallApply": true
   },
   "exclude": ["src/routeGeneration/templates/**/*"],
-  "include": ["src/**/*.ts", "../core/src/routes/tsoa-route.ts", "../core/src/metadata/tsoa.ts"],
+  "include": ["src/**/*.ts"],
   "references": [
     { "path": "../runtime" }
   ]
