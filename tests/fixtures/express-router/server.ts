@@ -15,6 +15,7 @@ router.use((req: any, res: any, next: any) => {
   req.stringValue = 'fancyStringForContext';
   next();
 });
+
 RegisterRoutes(router);
 
 // It's important that this come after the main routes are registered
